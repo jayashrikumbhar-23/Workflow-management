@@ -1,0 +1,41 @@
+<section class="dashboard-grid">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <div class="kpi-title">Total workflows</div>
+        <div class="kpi-value" *ngIf="analytics$ | async as a">{{ a.total }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <div class="kpi-title">Overdue workflows</div>
+        <div class="kpi-value" *ngIf="analytics$ | async as a">{{ a.overdue }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <div class="kpi-title">Avg completion time (days)</div>
+        <div class="kpi-value" *ngIf="analytics$ | async as a">{{ a.avgCompletionDays | number: '1.1-1' }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel chart-panel">
+    <div class="panel-header">
+      <div>
+        <div class="kpi-title">Workflows by status</div>
+        <div class="kpi-subtitle">Distribution across all workflows</div>
+      </div>
+    </div>
+    <div class="panel-body">
+      <canvas #statusChartCanvas aria-label="Workflows by status chart" role="img"></canvas>
+    </div>
+  </div>
+</section>
+

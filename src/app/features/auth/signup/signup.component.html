@@ -1,0 +1,129 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h2>Create Account</h2>
+      <p>Sign up to get started with Workflow Management</p>
+    </div>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input 
+          id="name" 
+          type="text" 
+          formControlName="name" 
+          placeholder="Enter your full name"
+          [class.error]="nameControl?.touched && nameControl?.invalid"
+        >
+        @if(nameControl?.touched && nameControl?.invalid) {
+          <div class="error-message">
+            @if(nameControl?.errors?.['required']) {
+              <span>Full name is required</span>
+            }
+            @if(nameControl?.errors?.['minlength']) {
+              <span>Name must be at least 2 characters</span>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input 
+          id="email" 
+          type="email" 
+          formControlName="email" 
+          placeholder="Enter your email"
+          [class.error]="emailControl?.touched && emailControl?.invalid"
+        >
+        @if(emailControl?.touched && emailControl?.invalid) {
+          <div class="error-message">
+            @if(emailControl?.errors?.['required']) {
+              <span>Email is required</span>
+            }
+            @if(emailControl?.errors?.['email']) {
+              <span>Please enter a valid email</span>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input 
+          id="password" 
+          type="password" 
+          formControlName="password" 
+          placeholder="Enter your password"
+          [class.error]="passwordControl?.touched && passwordControl?.invalid"
+        >
+        @if(passwordControl?.touched && passwordControl?.invalid) {
+          <div class="error-message">
+            @if(passwordControl?.errors?.['required']) {
+              <span>Password is required</span>
+            }
+            @if(passwordControl?.errors?.['minlength']) {
+              <span>Password must be at least 6 characters</span>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input 
+          id="confirmPassword" 
+          type="password" 
+          formControlName="confirmPassword" 
+          placeholder="Confirm your password"
+          [class.error]="confirmPasswordControl?.touched && confirmPasswordControl?.invalid"
+        >
+        @if(confirmPasswordControl?.touched && confirmPasswordControl?.invalid) {
+          <div class="error-message">
+            @if(confirmPasswordControl?.errors?.['required']) {
+              <span>Please confirm your password</span>
+            }
+            @if(confirmPasswordControl?.errors?.['passwordMismatch']) {
+              <span>Passwords do not match</span>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="role">Role</label>
+        <select 
+          id="role" 
+          formControlName="role"
+          [class.error]="roleControl?.touched && roleControl?.invalid"
+        >
+          <option value="User">User</option>
+          <option value="Manager">Manager</option>
+          <option value="Admin">Admin</option>
+        </select>
+        @if(roleControl?.touched && roleControl?.invalid) {
+          <div class="error-message">
+            <span>Role is required</span>
+          </div>
+        }
+      </div>
+
+      <button 
+        type="submit" 
+        class="btn btn-primary btn-full" 
+        [disabled]="loading || signupForm.invalid"
+      >
+        @if(loading) {
+          <span class="loading-spinner"></span>
+        }
+        Create Account
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p>Already have an account? 
+        <button type="button" class="btn btn-link" (click)="goToLogin()">Sign In</button>
+      </p>
+    </div>
+  </div>
+</div>

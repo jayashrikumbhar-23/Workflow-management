@@ -1,0 +1,99 @@
+<div class="user-list-page">
+  <div class="panel">
+    <div class="panel-header">
+      <div class="header-title">
+        <h1>User Management</h1>
+        <p class="subtitle">Create, edit, and manage application users</p>
+      </div>
+      <button class="btn btn-primary" (click)="onCreateUser()">
+        + Create User
+      </button>
+    </div>
+
+    <div class="panel-body">
+      <!-- Filters -->
+      <div class="filters-section" [formGroup]="filterForm">
+        <div class="filter-group">
+          <label for="search">Search</label>
+          <input
+            id="search"
+            type="text"
+            placeholder="Search by name or email..."
+            formControlName="search"
+            class="filter-input"
+          />
+        </div>
+
+        <div class="filter-group">
+          <label for="role">Role</label>
+          <select id="role" formControlName="role" class="filter-select">
+            <option value="All">All Roles</option>
+            <option value="Admin">Admin</option>
+            <option value="Manager">Manager</option>
+            <option value="User">User</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-secondary" (click)="clearFilters()">
+          Clear Filters
+        </button>
+      </div>
+
+      <!-- Error Message -->
+       @if(error$ | async; as error){
+        <div class="error-message">
+            ⚠️ {{ error }}
+          </div>
+       }
+      
+
+      <!-- Loading State -->
+       @if(loading$ | async){
+        <div class="loading-state">
+          Loading users...
+        </div>
+       }
+      
+
+      <!-- Users Table -->
+       @if(!(loading$ | async)){
+        <app-user-table
+          [users]="users$ | async"
+          [loading]="(loading$ | async) || false"
+          (delete)="onDeleteUser($event)"
+          (edit)="onEditUser($event)"></app-user-table>
+       }
+      
+
+      <!-- Pagination -->
+       @if(pagination$ | async; as pagination){
+        <div class="pagination">
+          <div class="pagination-info">
+            Showing {{ (users$ | async)?.length || 0 }} of {{ pagination.total }} users
+          </div>
+          <div class="pagination-controls">
+            @if(pagination.page > 1){
+              <button
+                class="btn-pagination"
+                (click)="onPageChange(pagination.page - 1)"
+                [disabled]="loading$ | async">
+                ← Previous
+              </button>
+            }
+           
+            <span class="page-indicator">Page {{ pagination.page }}</span>
+            @if(pagination.page * pagination.pageSize < pagination.total){
+              <button
+                class="btn-pagination"
+                (click)="onPageChange(pagination.page + 1)"
+                [disabled]="loading$ | async">
+                Next →
+              </button>
+            }
+          </div>
+        </div>
+       }
+      
+    </div>
+  </div>
+</div>

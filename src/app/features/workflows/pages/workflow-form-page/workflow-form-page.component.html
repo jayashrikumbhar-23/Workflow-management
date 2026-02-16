@@ -1,0 +1,89 @@
+@if(vm$ | async; as vm) {
+  <div class="page-header">
+    <div>
+      <h2 class="page-title">{{ vm.id ? 'Edit workflow' : 'Create workflow' }}</h2>
+      <p class="page-subtitle">Capture priority, assignees, and SLAs with validations.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-body">
+      <form (ngSubmit)="submit(vm.id || '')" [formGroup]="form" class="form-grid" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" type="text" formControlName="name" />
+          @if(form.controls.name.touched && form.controls.name.invalid){
+            <div class="error">
+              @if(form.controls.name.errors?.['required']){
+                <span>Name is required.</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="field">
+          <label for="priority">Priority</label>
+          <select id="priority" formControlName="priority">
+          @for(p of priorities$; track p){
+            <option [ngValue]="p.value">
+              {{ p.label }}
+            </option>
+          }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="status">Status</label>
+          <select id="status" formControlName="status">
+          @for(s of statuses$; track s){
+            <option [ngValue]="s.value">
+              {{ s.label }}
+            </option>
+          }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dueDate">Due date</label>
+          <input id="dueDate" type="date" formControlName="dueDate" />
+          @if(form.controls.dueDate.touched && form.controls.dueDate.invalid){
+            <div class="error">
+              @if(form.controls.dueDate.errors?.['required']){
+                <span>Due date is required.</span>
+              }
+              @if(form.controls.dueDate.errors?.['dueDateInPast']){
+                <span>Due date can't be in the past.</span>
+              }
+            </div>
+          }
+          
+        </div>
+
+        <div class="field full">
+          <label for="assigned">Assigned users</label>
+          <select id="assigned" multiple size="5" formControlName="assignedUserIds">
+          @for(u of vm.users; track u.id){
+            <option [value]="u.id">
+              {{ u.name }} ({{ u.role }})
+            </option>
+          }
+          </select>
+          @if(form.controls.assignedUserIds.touched && form.controls.assignedUserIds.invalid){
+            <div class="error">
+              @if(form.controls.assignedUserIds.errors?.['minSelected']){
+                <span>Select at least one user.</span>
+              }
+            </div>
+          }
+          <div class="hint">Tip: Hold Ctrl / Cmd to select multiple users.</div>
+        </div>
+
+        <div class="actions full">
+          <button class="btn primary" type="submit" [disabled]="form.pending">Save</button>
+          <button class="btn" type="button" (click)="cancel()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+

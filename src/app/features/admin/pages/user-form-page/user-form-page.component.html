@@ -1,0 +1,73 @@
+<div class="user-form-page">
+  <div class="panel">
+    <div class="panel-header">
+      <h1>{{ isEditMode ? 'Edit User' : 'Create New User' }}</h1>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-container">
+      <div class="form-group">
+        <label for="name">Name *</label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="Enter user name"
+          [disabled]="loading"
+        />
+        <div class="form-error" *ngIf="form.get('name')?.touched && form.get('name')?.invalid">
+          <span *ngIf="form.get('name')?.errors?.['required']">Name is required</span>
+          <span *ngIf="form.get('name')?.errors?.['minlength']">Name must be at least 2 characters</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Enter email address"
+          [disabled]="loading"
+        />
+        <div class="form-error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+          <span *ngIf="form.get('email')?.errors?.['required']">Email is required</span>
+          <span *ngIf="form.get('email')?.errors?.['email']">Enter a valid email</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="role">Role *</label>
+        <select id="role" formControlName="role" [disabled]="loading">
+          <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+        </select>
+        <div class="form-error" *ngIf="form.get('role')?.touched && form.get('role')?.invalid">
+          <span>Role is required</span>
+        </div>
+      </div>
+
+      <div class="form-group" *ngIf="!isEditMode">
+        <label for="password">Password *</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Enter password"
+          [disabled]="loading"
+        />
+        <div class="form-error" *ngIf="form.get('password')?.touched && form.get('password')?.invalid">
+          <span *ngIf="form.get('password')?.errors?.['required']">Password is required</span>
+          <span *ngIf="form.get('password')?.errors?.['minlength']">Password must be at least 6 characters</span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="loading || form.invalid">
+          {{ loading ? 'Saving...' : (isEditMode ? 'Update User' : 'Create User') }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="loading">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+
+<app-loader></app-loader>
+<div class="app-shell">
+  <app-header [isAuthenticated]="isAuthenticated$" [user$]="user$" (toggleTheme)="toggleTheme()" (logout)="logout()"></app-header>
+
+  <div class="app-body" [class.with-sidebar]="isAuthenticated$ | async">
+    @if (isAuthenticated$ | async) {
+      <app-navbar [isAuthenticated]="isAuthenticated$" [user]="user" [user$]="user$"></app-navbar>
+    }
+    <main class="app-content" role="main">
+      <router-outlet />
+    </main>
+  </div>
+</div>
+

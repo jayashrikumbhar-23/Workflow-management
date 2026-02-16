@@ -1,0 +1,133 @@
+.login-shell {
+  // min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top left, #1e293b, #020617);
+  padding: 1.5rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background-color: rgba(15, 23, 42, 0.95);
+  border-radius: 1.25rem;
+  padding: 2.5rem 2.25rem;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.85);
+  color: #e5e7eb;
+}
+
+.login-title {
+  font-size: 1.6rem;
+  margin: 0 0 0.5rem;
+}
+
+.login-subtitle {
+  margin: 0 0 1.75rem;
+  color: #9ca3af;
+  font-size: 0.95rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+label {
+  font-size: 0.85rem;
+  color: #cbd5f5;
+}
+
+input {
+  border-radius: 0.6rem;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background-color: rgba(15, 23, 42, 0.8);
+  color: #e5e7eb;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.95rem;
+}
+
+input:focus {
+  outline: 2px solid #38bdf8;
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.field-error {
+  color: #fca5a5;
+  font-size: 0.75rem;
+}
+
+.btn-primary {
+  margin-top: 0.5rem;
+  border-radius: 999px;
+  border: none;
+  padding: 0.7rem 1rem;
+  background: linear-gradient(to right, #22c55e, #14b8a6);
+  color: #020617;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.login-hint {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.login-hint span + span::before {
+  content: ' • ';
+}
+
+.login-error {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: #f97373;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding-inline: 1.5rem;
+  }
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.3);
+  
+  p {
+    color: #9ca3af;
+    font-size: 0.9rem;
+    margin: 0;
+  }
+  
+  .btn-link {
+    background: none;
+    border: none;
+    color: #38bdf8;
+    text-decoration: underline;
+    padding: 0;
+    font-size: inherit;
+    cursor: pointer;
+    
+    &:hover {
+      color: #0ea5e9;
+    }
+  }
+}
+

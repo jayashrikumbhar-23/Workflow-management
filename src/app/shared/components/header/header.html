@@ -1,0 +1,22 @@
+<header class="app-header" role="banner">
+    <div class="app-header-left">
+      <span class="app-logo" aria-hidden="true">WF</span>
+      <div class="app-title-group">
+        <span class="app-title">Workflow Management Dashboard</span>
+        <span class="app-subtitle">Internal workflow tracking and approvals</span>
+      </div>
+    </div>
+    <div class="app-header-right">
+      <button class="app-icon-button" type="button" aria-label="Toggle theme" (click)="toggleThemes()">
+        <span class="theme-icon">{{ currentThemeIcon }}</span>
+      </button>
+      @if (isAuthenticated | async) {
+        <div class="app-header-user">
+          <span class="user-name">{{ (user$ | async)?.name }}</span>
+          <button class="btn btn-logout" type="button" (click)="logoutUser()">
+            Logout
+          </button>
+        </div>
+      }
+    </div>
+  </header>

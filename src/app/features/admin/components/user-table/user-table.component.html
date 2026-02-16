@@ -1,0 +1,48 @@
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(user of users; track user.id){
+      <tr class="table-row">
+        <td class="cell-name">{{ user.name }}</td>
+        <td class="cell-email">{{ user.email }}</td>
+        <td>
+          <span [ngClass]="'badge badge-' + user.role.toLowerCase()">
+            {{ user.role }}
+          </span>
+        </td>
+        <td class="cell-actions">
+          <button
+            class="btn-icon edit"
+            aria-label="Edit user"
+            (click)="onEdit(user, $event)"
+            [disabled]="loading"
+          >
+            ✎
+          </button>
+          <button
+            class="btn-icon delete"
+            aria-label="Delete user"
+            (click)="onDelete(user.id, $event)"
+            [disabled]="loading"
+          >
+            🗑
+          </button>
+        </td>
+      </tr>
+      @if(!users || users.length === 0){
+        <tr class="empty-row">
+          <td colspan="4" class="empty-cell">
+            {{ loading ? 'Loading users...' : 'No users found' }}
+          </td>
+        </tr>
+      }
+    }
+  </tbody>
+</table>

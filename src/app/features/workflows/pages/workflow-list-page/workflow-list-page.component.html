@@ -1,0 +1,91 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h2 class="page-title">Workflows</h2>
+      <p class="page-subtitle">Search, filter, approve, and manage workflows.</p>
+    </div>
+    @if(canEdit){
+      <button class="btn primary" type="button" (click)="goToCreate()">
+        + New workflow
+      </button>
+    }
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div class="filters" [formGroup]="filterForm">
+        <input type="text" formControlName="search" placeholder="Search workflows…" aria-label="Search workflows" />
+
+        <select formControlName="status" aria-label="Filter by status">
+          <option value="All">All statuses</option>
+          <option value="Draft">Draft</option>
+          <option value="In Review">In Review</option>
+          <option value="Approved">Approved</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+        @if(currentUser?.role !== 'User') {
+          <select formControlName="assignedUserId" aria-label="Filter by assigned user">
+            <option [ngValue]="'All'">All assignees</option>
+          
+              @for(u of (users$ | async) ?? []; track u.id){
+                <option [ngValue]="u.id">{{ u.name }}</option>
+              }
+            
+          </select>
+        }
+        <select formControlName="pageSize" aria-label="Page size">
+          <option [ngValue]="5">5</option>
+          <option [ngValue]="10">10</option>
+          <option [ngValue]="20">20</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="panel-body">
+      @if (page$ | async; as page) {
+        @if (totalPages$ | async; as totalPages) {
+
+          <app-workflow-table
+            [workflows]="page.items"
+            [canEdit]="canEdit"
+            [canApprove]="canApprove"
+            (edit)="edit($event.id)"
+            (remove)="delete($event.id)"
+            (approve)="approve($event.id.toString())"
+            (reject)="reject($event.id.toString())"
+          />
+
+          <div class="pager">
+            <div class="muted">
+              Showing page {{ page.page }}
+              of {{ totalPages }}
+              ({{ page.total }} total)
+            </div>
+
+            <div class="pager-actions">
+              <button
+                class="btn"
+                type="button"
+                (click)="prev(page.page)"
+                [disabled]="page.page <= 1"
+              >
+                Prev
+              </button>
+
+              <button
+                class="btn"
+                type="button"
+                (click)="next(page.page, totalPages)"
+                [disabled]="page.page >= totalPages"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+
+        }
+      }
+    </div>
+  </div>
+</div>
+

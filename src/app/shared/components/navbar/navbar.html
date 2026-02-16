@@ -1,0 +1,28 @@
+@if(isAuthenticated | async){
+     <nav class="app-sidebar" aria-label="Primary">
+        <!-- Admin-only menu items -->
+        <span class="sidebar-label">{{(user$ | async)?.name}}</span>
+        <span class="sidebar-label-role">{{(user$ | async)?.role}}</span>
+        <div class="sidebar-divider"></div>
+
+
+        <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            Dashboard
+        </a>
+        <a routerLink="/workflows" routerLinkActive="active">
+            Workflows
+        </a>
+        @if ((user$ | async)?.role === 'Admin') {
+            <a routerLink="/admin" routerLinkActive="active">
+                User Management
+            </a>
+        }
+        
+        <!-- @if ((user$ | async)?.role === 'Manager') {
+            <a routerLink="/approvals" routerLinkActive="active">
+                Approvals
+            </a>
+        }   -->
+    </nav>
+
+}

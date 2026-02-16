@@ -1,0 +1,56 @@
+<table class="wf-table" role="table" aria-label="Workflows table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Status</th>
+      <th>Priority</th>
+      <th>Assigned</th>
+      <th>Due</th>
+      <th class="actions-col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(w of workflows; track w.id){
+      <tr>
+      <td class="name">{{ w.name }}</td>
+      <td>
+        <span class="badge" [ngClass]="w.status.replace(' ', '-')">{{ w.status }}</span>
+      </td>
+      <td>{{ w.priority }}</td>
+      <td class="assigned">
+        @if(w.assignedUsers?.length){
+          {{ formatAssignees(w) }}
+        }@else{
+          <span class="muted">—</span>
+        }
+      </td>
+      <td>{{ w.dueDate | date: 'mediumDate' }}</td>
+      <td class="actions-col">
+        <div class="actions">
+          @if(canEdit){
+            <button class="btn" type="button" (click)="edit.emit(w)">Edit</button>
+          }
+          @if(canEdit){
+            <button class="btn danger" type="button" (click)="remove.emit(w)">
+              Delete
+            </button>
+          }
+
+          @if(canApprove && w.status === 'In Review'){
+            <button class="btn primary" type="button" (click)="approve.emit(w)" >
+            Approve
+          </button>
+          }
+          @if(canApprove && w.status === 'In Review'){
+            <button class="btn" type="button" (click)="reject.emit(w)" >
+            Reject
+          </button>
+          }
+        </div>
+      </td>
+    </tr>
+    }
+    
+  </tbody>
+</table>
+
