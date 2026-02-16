@@ -12,6 +12,22 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Credentials
+
+Default credentials for login:
+Admin
+- Email: `admin@example.com`
+- Password: `admin123`
+
+Manager
+- Email: `manager@example.com`
+- Password: `manager123`
+
+User
+- Email: `user@example.com`
+- Password: `user123`
+
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
