@@ -10,6 +10,11 @@ To start a local development server, run:
 ng serve
 ```
 
+To start json server, run:
+```bash
+npm run json-server
+```
+
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
 ## Credentials
@@ -28,19 +33,24 @@ User
 - Password: `user123`
 
 
-## Code scaffolding
+## Key Architectural Decisions
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
 
-```bash
-ng generate component component-name
-```
+1. Standalone APIs (Angular 17+)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+No NgModules for features
 
-```bash
-ng generate --help
-```
+Functional guards & interceptors
+
+Tree-shakable providers
+
+2. RxJS Store Pattern (instead of full NgRx)
+**Reason:**
+Faster development
+Less boilerplate
+Still scalable
+Perfect for mid-size enterprise apps
+
 
 ## Building
 
@@ -52,24 +62,85 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
-## Running unit tests
+## State Flow 
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Component triggers action
+        ↓
+Store service updates BehaviorSubject
+        ↓
+HTTP request executed
+        ↓
+Success → update state
+Error → rollback state (optimistic UI)
+        ↓
+Components react automatically via async pipe
 
-```bash
-ng test
-```
+## Authentication & Authorization Architecture
 
-## Running end-to-end tests
+  **Authentication**
+  Mock login via json-server
 
-For end-to-end (e2e) testing, run:
+  Token stored in localStorage
 
-```bash
-ng e2e
-```
+  AuthService maintains current user BehaviorSubject
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+ **Role-Based Access**
+    **Role**              	**Permissions**
+    Admin	              Full CRUD, analytics
+    Manager	            View + Approve
+    User	              Create + View
 
-## Additional Resources
+    
+## Security Layers
+Route Guard (authGuard)
+Role Guard (roleGuard)
+Role-based UI rendering
+HTTP Interceptor for token injection
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Workflow Module Architecture
+- Smart Components
+    WorkflowPageComponent
+    DashboardPageComponent
+    
+  -** Responsibilities:**
+    Connect to store
+    Dispatch actions
+    Handle filters/search
+
+- Dumb Components
+    WorkflowTableComponent
+    WorkflowFormComponent
+    PaginationComponent
+    FilterComponent
+    
+    - **Responsibilities:**
+    Input/Output only
+    No business logic
+    Fully reusable
+
+## Performance Optimization Strategy
+**Technique**                    	**Why Used**
+Lazy Loading	              Reduce initial bundle size
+OnPush	                    Minimize change detection cycles
+TrackBy	                    Prevent DOM re-render
+Debounced search	          Reduce API calls
+Server-side pagination	    Handle large datasets
+Async pipe	                Prevent memory leaks
+Retry operator	            Resilient API calls
+
+## Error Handling Strategy
+- Global HTTP Interceptor Handles:
+  Token injection
+  Retry(1)
+  Standardized error format
+  Toast message display
+
+- Fallback Strategy
+  Retry once for network errors
+  Graceful UI fallback
+  Rollback optimistic state
+
+## JSON Database Structure
+Run backend:
+npm run json-server
